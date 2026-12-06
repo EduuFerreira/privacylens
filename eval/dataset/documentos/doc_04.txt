@@ -1,0 +1,13 @@
+CONDICOES GERAIS E PRIVACIDADE — STUDIO NUVEM IA (SIMULADO)
+
+1. Escopo da Ferramenta
+O Studio Nuvem oferece edicao colaborativa de documentos, apresentacoes e geracao assistida de texto para estudantes e profissionais.
+
+2. Direitos sobre Arquivos e Criacoes
+Ao enviar textos, imagens ou projetos para o Studio Nuvem, o usuario outorga a empresa uma licenca mundial, perpetua, gratuita e sublicenciavel para armazenar, copiar, transformar e utilizar os arquivos enviados para aprimoramento de algoritmos e treinamento de modelos de inteligencia artificial.
+
+3. Compartilhamento com Parceiros
+Os metadados de utilizacao, estatisticas de produtividade e dados de contato do usuario poderao ser cedidos a parceiros comerciais e provedores de analise comportamental para prospeccao e mensuracao de campanhas. Adicionalmente, podemos compartilhar relatorios estatisticos agregados e anonimizados em publicacoes tecnicas.
+
+4. Revisoes deste Instrumento
+A empresa podera atualizar ou substituir integralmente estas condicoes gerais sem notificacao antecipada, sendo de responsabilidade exclusiva do usuario verificar o documento antes de utilizar o servico.

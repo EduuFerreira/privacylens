@@ -1,0 +1,13 @@
+TERMOS DE USO — CADERNO SEGURO NOTAS (SIMULADO)
+
+1. Funcionamento
+O Caderno Seguro e um aplicativo minimalista para organizacao de anotacoes pessoais com criptografia local.
+
+2. Privacidade e Ausencia de Terceiros
+Nao coletamos perfis comportamentais e nao compartilhamos informacoes do usuario com redes de publicidade, corretoras de dados ou empresas afiliadas.
+
+3. Titularidade das Anotacoes
+Todo texto ou arquivo armazenado no aplicativo permanece integralmente sob os direitos autorais e posse do usuario. Nenhuma licenca perpetua, gratuita ou sublicenciavel e exigida para uso da ferramenta.
+
+4. Alteracoes nos Termos
+Eventuais ajustes nestes termos somente terao validade apos envio de notificacao por e-mail com 30 dias de antecedencia e manifestacao ativa de aceite pelo usuario.

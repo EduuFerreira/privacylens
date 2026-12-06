@@ -1,0 +1,2 @@
+execucoes,achados_min,achados_max,achados_media,achados_desvio,score_min,score_max,score_media,score_desvio,recall_min,recall_max,recall_media,recall_desvio,recall_tolerante_min,recall_tolerante_max,recall_tolerante_media,estabilidade_jaccard_media
+3,9,9,9,0.0,5,5,5,0.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,0.8667

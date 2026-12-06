@@ -1,0 +1,81 @@
+TERMOS DE USO E POLÍTICA DE PRIVACIDADE DO ZUNZUM
+
+Documento fictício criado apenas para testes. Última atualização: 1º de dezembro de 2026
+
+1. Aceitação
+
+1.1 Ao criar uma conta ou usar o Zunzum, você declara ter lido e concordado com estes Termos e com a Política de Privacidade. Se não concordar, não utilize o aplicativo.
+
+1.2 O Zunzum é oferecido pela Zunzum Serviços Digitais Ltda. ("Zunzum", "nós") a pessoas com 18 anos ou mais.
+
+2. Sua conta
+
+2.1 Você é responsável por manter a confidencialidade da sua senha e por toda atividade realizada na sua conta.
+
+2.2 Você deve fornecer informações verdadeiras e atualizadas no cadastro.
+
+3. Conteúdo publicado por você
+
+3.1 Você continua sendo o autor das fotos, vídeos, textos e demais conteúdos que publicar ("Conteúdo").
+
+3.2 Ao publicar, você nos concede uma licença mundial, gratuita, perpétua, irrevogável e transferível, com direito de sublicenciar, para usar, copiar, modificar, traduzir, distribuir, exibir publicamente e criar obras derivadas do seu Conteúdo, para qualquer finalidade comercial, incluindo publicidade e o treinamento de sistemas de inteligência artificial, sem aviso e sem qualquer pagamento a você.
+
+3.3 Esta licença continua valendo mesmo depois que você apagar o Conteúdo ou encerrar sua conta.
+
+3.4 Você declara ter os direitos necessários sobre o que publica e é o único responsável por esse Conteúdo.
+
+4. Dados que coletamos
+
+4.1 Coletamos dados de cadastro (nome, e-mail, telefone e data de nascimento), sua localização precisa, inclusive com o aplicativo em segundo plano, os contatos da sua agenda, caso você autorize o acesso, informações do dispositivo (modelo, sistema e identificador de publicidade) e seu histórico de interações, buscas e tempo de uso.
+
+4.2 Analisamos automaticamente o conteúdo das suas mensagens privadas para personalizar anúncios e recursos.
+
+5. Com quem compartilhamos seus dados
+
+5.1 Compartilhamos seus dados pessoais, inclusive localização, lista de contatos e dados de navegação, com parceiros comerciais, anunciantes e empresas de análise de dados, em qualquer país, para fins de marketing e geração de receita.
+
+5.2 Também podemos vender dados agregados ou pseudonimizados a corretores de dados, sem aviso prévio a você.
+
+5.3 Esse compartilhamento não depende de novo consentimento, e você concorda com ele ao aceitar estes Termos.
+
+5.4 Usamos provedores de hospedagem e de atendimento ao cliente que tratam dados em nosso nome, sob contrato de confidencialidade.
+
+5.5 Poderemos fornecer dados a autoridades públicas quando houver ordem judicial ou obrigação legal.
+
+5.6 Em caso de fusão, aquisição ou venda de ativos, seus dados poderão ser transferidos ao novo controlador.
+
+6. Por quanto tempo guardamos seus dados
+
+6.1 Mantemos seus dados pelo tempo necessário para as finalidades descritas, que pode ser indeterminado, inclusive após a exclusão da conta.
+
+7. Seus direitos
+
+7.1 Você pode pedir acesso, correção ou exclusão dos seus dados escrevendo para privacidade@zunzum.example. Responderemos em até 15 dias.
+
+8. Segurança
+
+8.1 Adotamos medidas técnicas e administrativas razoáveis para proteger seus dados, mas nenhum sistema é totalmente seguro e não garantimos que o serviço ficará livre de incidentes.
+
+9. Condutas proibidas
+
+9.1 É proibido publicar conteúdo ilegal, ofensivo ou que viole direitos de terceiros, usar robôs para acessar o serviço ou tentar invadir nossos sistemas.
+
+10. Mudanças no serviço e nestes Termos
+
+10.1 Podemos alterar estes Termos e a Política de Privacidade a qualquer momento, a nosso exclusivo critério e sem aviso prévio. A versão mais recente ficará disponível no aplicativo.
+
+10.2 Se você continuar usando o Zunzum após uma alteração, será considerado que aceitou as novas condições.
+
+10.3 Podemos modificar, suspender ou encerrar qualquer recurso, inclusive recursos pagos, a qualquer momento e sem reembolso.
+
+10.4 Podemos suspender ou encerrar sua conta a qualquer momento, por qualquer motivo e sem aviso.
+
+11. Responsabilidade e foro
+
+11.1 O Zunzum é fornecido "no estado em que se encontra". Na extensão permitida pela lei, não nos responsabilizamos por danos indiretos decorrentes do uso do serviço.
+
+11.2 Fica eleito o foro da Comarca de São Paulo/SP para resolver dúvidas sobre estes Termos.
+
+12. Contato
+
+Dúvidas sobre privacidade: privacidade@zunzum.example

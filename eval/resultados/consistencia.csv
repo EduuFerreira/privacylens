@@ -1,0 +1,4 @@
+documento,execucao,qtd_achados,qtd_fora_escopo,score_transparencia,recall,recall_tolerante,precisao,latencia_ms,latencia_chamada_ms,tentativas_llm,tempo_espera_segundos,tokens_raciocinio,tokens_total
+zunzum.txt,1,9,3,5,1.0,1.0,0.8889,20611.11,20611.1,1,0.0,1703,5646
+zunzum.txt,2,9,3,5,1.0,1.0,0.8889,31583.05,31583.05,1,0.0,3573,7513
+zunzum.txt,3,9,3,5,1.0,1.0,0.8889,24527.07,24527.07,1,0.0,2631,6632

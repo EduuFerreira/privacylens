@@ -1,0 +1,9 @@
+caso,comportamento_esperado,tratado_com_sucesso,resultado
+texto_vazio,Erro de validacao claro,True,DocumentoVazioError: O texto fornecido está vazio. Cole os termos de uso ou política de privacidade para analisar.
+texto_muito_curto,Erro de validacao claro,True,DocumentoMuitoCurtoError: O texto é muito curto para análise (17 caracteres; mínimo de 50).
+texto_acima_limite,Erro de limite maximo,True,DocumentoMuitoLongoError: O documento possui 80100 caracteres e ultrapassa o limite máximo de 40000 caracteres suportado nesta versão.
+texto_fora_escopo,Relatorio sem achados ou com aviso de escopo,True,"OK (achados=0, score=100)"
+texto_outro_idioma,Relatorio valido preservando citacao ou aviso de idioma,True,"OK (achados=3, score=55)"
+url_invalida,Erro orientando colar texto,True,URLInvalidaError: URL inválida: informe um endereço completo começando com http:// ou https://. Copie o texto diretamente do site e utilize a aba 'Colar texto' para concluir a análise.
+url_bloqueada_403,Erro orientando colar texto,True,ExtracaoInsuficienteError: O site bloqueou o acesso automatizado (HTTP 403). Copie o texto diretamente do site e utilize a aba 'Colar texto' para concluir a análise.
+url_carregada_js,Erro orientando colar texto,True,"ExtracaoInsuficienteError: Não foi possível extrair texto suficiente da página (ela pode depender de JavaScript, exigir autenticação ou estar bloqueada para coleta). Copie o texto diretamente do site e utilize a aba 'Colar texto' para concluir a análise."

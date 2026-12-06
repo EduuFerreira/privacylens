@@ -1,0 +1,6 @@
+abordagem,tp,fp,fn,recall,recall_tolerante,precisao,f1,f1_tolerante,taxa_sem_suporte,n_chamadas,latencia_mediana_ms,latencia_min_ms,latencia_max_ms,latencia_chamada_mediana_ms,latencia_chamada_min_ms,latencia_chamada_max_ms,tentativas_media,tempo_espera_total_s,tokens_entrada_medio,tokens_saida_medio,tokens_raciocinio_medio,tokens_total_medio
+keyword_baseline,6,4,2,0.75,0.75,0.6,0.6667,0.6667,0.0,1,10.8,10.8,10.8,10.8,10.8,10.8,1,0.0,0,0,0,0
+llm_prompt_v1,8,0,0,1.0,1.0,1.0,1.0,1.0,0.0,1,29646.51,29646.51,29646.51,29646.51,29646.51,29646.51,1,0.0,1764,1014,1172,3950
+llm_prompt_v2,8,1,0,1.0,1.0,0.8889,0.9412,0.9412,0.0,1,16351.55,16351.55,16351.55,16351.55,16351.55,16351.55,1,0.0,2044,1124,1209,4377
+llm_prompt_v3,8,1,0,1.0,1.0,0.8889,0.9412,0.9412,0.0,1,22588.05,22588.05,22588.05,22588.05,22588.05,22588.05,1,0.0,2548,1487,2171,6206
+llm_prompt_v3_raciocinio_baixo,8,0,0,1.0,1.0,1.0,1.0,1.0,0.0,1,13966.66,13966.66,13966.66,13966.65,13966.65,13966.65,1,0.0,2548,1752,0,4300

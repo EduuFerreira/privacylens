@@ -1,0 +1,43 @@
+# Configuracao principal do PrivacyLens AI
+
+llm:
+  # Exemplos elegiveis na cota gratuita: gemini-2.5-flash, gemini-3.8-flash, gemini-2.5-flash-lite
+  modelo: "gemini-3.8-flash"
+  temperatura: 0.1
+  max_tentativas_rate_limit: 4
+  espera_inicial_segundos: 2.0
+  fator_backoff: 2.0
+  max_tentativas_schema: 2
+  # Opcional: para testar raciocínio reduzido no Gemini (ex.: "LOW" ou "MINIMAL"; null usa padrão do modelo)
+  nivel_raciocinio: null
+  thinking_budget: null
+
+prompt:
+  versao_ativa: "v3"
+  arquivos:
+    v1: "config/prompt_v1.txt"
+    v2: "config/prompt_v2.txt"
+    v3: "config/prompt_v3.txt"
+
+documento:
+  min_caracteres: 50
+  max_caracteres: 40000
+
+web_fetcher:
+  timeout_segundos: 15.0
+  max_bytes_download: 2097152
+  min_caracteres_extracao: 200
+  user_agent: "PrivacyLensAI/0.1 (Projeto Academico IFSP Pirituba)"
+
+cache:
+  habilitado: true
+  diretorio: ".cache/llm"
+
+logging:
+  diretorio: "logs"
+  arquivo: "execucoes.jsonl"
+
+avaliacao:
+  limiar_sobreposicao: 0.5
+  consistencia_execucoes: 3
+  documento_consistencia: "doc_01"

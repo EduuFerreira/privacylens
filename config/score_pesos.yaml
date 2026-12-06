@@ -1,0 +1,25 @@
+# Configuração dos pesos e critérios do Score de Transparência (0 a 100).
+# Fórmula vigente (inalterada): inicia em 100 e desconta 15 pontos por achado ancorado
+# em cada categoria, limitado aos tetos (35, 35 e 30). Práticas fora de escopo não alteram o score.
+# Limitação: depende da quantidade/granularidade de achados listados e zera se todos os tetos forem atingidos.
+# O score é exploratório e não equivale a certificação de segurança ou conformidade legal.
+
+pontuacao_maxima: 100
+apenas_ancorados: true
+
+peso_padrao:
+  penalidade_por_achado: 15
+  teto_penalidade: 30
+
+categorias:
+  compartilhamento_dados_terceiros:
+    penalidade_por_achado: 15
+    teto_penalidade: 35
+
+  concessao_direitos_conteudo:
+    penalidade_por_achado: 15
+    teto_penalidade: 35
+
+  alteracao_unilateral_condicoes:
+    penalidade_por_achado: 15
+    teto_penalidade: 30

@@ -1,0 +1,18 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Segredos e ambiente local
+.env
+
+# Cache e logs locais de execucao
+.cache/
+logs/
+
+# Artefatos temporarios de IDE/OS
+.DS_Store
+Thumbs.db

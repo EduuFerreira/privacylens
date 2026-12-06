@@ -1,0 +1,78 @@
+# Categorias de risco monitoradas pelo PrivacyLens AI.
+
+categorias:
+  - id: "compartilhamento_dados_terceiros"
+    nome: "Compartilhamento de dados com terceiros"
+    descricao: >
+      Cláusulas que autorizam a empresa a compartilhar, transferir, ceder,
+      divulgar ou vender dados pessoais, agregados, pseudonimizados ou de uso
+      do usuário para parceiros comerciais, anunciantes, corretoras de dados,
+      afiliadas ou outros terceiros, especialmente para fins publicitários,
+      comerciais ou sem controle claro pelo usuário; inclui também declarações
+      de que o compartilhamento dispensa novo consentimento ou é aceito
+      automaticamente ao aceitar os Termos. Práticas estritamente necessárias
+      com operadores sob sigilo contratual ou cumprimento de ordem judicial e
+      obrigação legal são controles legítimos e não configuram achado crítico.
+    palavras_chave:
+      - "compartilhar dados"
+      - "compartilhamento com terceiros"
+      - "parceiros comerciais"
+      - "anunciantes"
+      - "transferir dados"
+      - "terceiros"
+      - "afiliadas"
+      - "corretoras de dados"
+      - "marketing"
+      - "novo consentimento"
+      - "share your personal data"
+      - "third parties"
+      - "advertising partners"
+
+  - id: "concessao_direitos_conteudo"
+    nome: "Concessão de direitos sobre conteúdos do usuário"
+    descricao: >
+      Cláusulas pelas quais o usuário concede à plataforma licença ampla,
+      irrevogável, perpétua, gratuita, mundial ou sublicenciável para usar,
+      reproduzir, modificar, distribuir, exibir, criar obras derivadas ou
+      treinar modelos com textos, imagens, vídeos ou arquivos publicados pelo
+      usuário; inclui também cláusulas que determinam que essa licença continua
+      valendo após a exclusão do conteúdo ou o encerramento da conta.
+    palavras_chave:
+      - "licenca mundial"
+      - "licenca gratuita"
+      - "irrevogavel"
+      - "perpetua"
+      - "sublicenciar"
+      - "sublicenciavel"
+      - "direitos sobre o conteudo"
+      - "conteudo gerado pelo usuario"
+      - "royalty-free"
+      - "treinamento de modelos"
+      - "reproduzir, modificar e distribuir"
+      - "encerrar sua conta"
+      - "worldwide license"
+
+  - id: "alteracao_unilateral_condicoes"
+    nome: "Alteração unilateral das condições do serviço"
+    descricao: >
+      Qualquer cláusula que muda, sem acordo do usuário, as regras aceitas ou
+      o que ele recebe: permite à empresa alterar termos de uso, políticas de
+      privacidade ou preços a qualquer momento, a seu exclusivo critério e sem
+      aviso prévio ou mediante aceitação tácita pelo uso continuado, e também
+      modificar, suspender ou encerrar recursos ou o próprio serviço (inclusive
+      recursos pagos), com ou sem aviso prévio e sem reembolso.
+    palavras_chave:
+      - "alterar estes termos"
+      - "modificar estes termos"
+      - "a qualquer momento"
+      - "sem aviso previo"
+      - "exclusivo criterio"
+      - "uso continuado"
+      - "aceitacao tacita"
+      - "alteracao unilateral"
+      - "modificacoes entrarao em vigor imediatamente"
+      - "sem reembolso"
+      - "recursos pagos"
+      - "modify these terms"
+      - "at any time"
+      - "without prior notice"

@@ -1,0 +1,6 @@
+abordagem,documento,modelo,versao_prompt,nivel_raciocinio,score_transparencia,total_anotado,total_achados,total_fora_escopo,tp,fp,fn,recall,recall_tolerante,precisao,f1,f1_tolerante,taxa_sem_suporte,latencia_ms,latencia_chamada_ms,tentativas_llm,tempo_espera_segundos,tokens_raciocinio,tokens_total,em_cache
+keyword_baseline,zunzum.txt,baseline-palavras-chave,v3,,0,8,10,0,6,4,2,0.75,0.75,0.6,0.6667,0.6667,0.0,10.8,10.8,1,0.0,0,0,False
+llm_prompt_v1,zunzum.txt,gemini-3.8-flash,v1,,5,8,8,2,8,0,0,1.0,1.0,1.0,1.0,1.0,0.0,29646.51,29646.51,1,0.0,1172,3950,False
+llm_prompt_v2,zunzum.txt,gemini-3.8-flash,v2,,5,8,9,2,8,1,0,1.0,1.0,0.8889,0.9412,0.9412,0.0,16351.55,16351.55,1,0.0,1209,4377,False
+llm_prompt_v3,zunzum.txt,gemini-3.8-flash,v3,,5,8,9,3,8,1,0,1.0,1.0,0.8889,0.9412,0.9412,0.0,22588.05,22588.05,1,0.0,2171,6206,False
+llm_prompt_v3_raciocinio_baixo,zunzum.txt,gemini-3.8-flash,v3,LOW,5,8,8,3,8,0,0,1.0,1.0,1.0,1.0,1.0,0.0,13966.66,13966.65,1,0.0,0,4300,False

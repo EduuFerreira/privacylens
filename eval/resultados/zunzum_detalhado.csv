@@ -1,0 +1,6 @@
+abordagem,tp_estrito,fp_estrito,fp_graves,fn_estrito,recall_estrito,precisao_estrito,f1_estrito,tp_tolerante_anotacoes,tp_tolerante_achados,fp_tolerante,fn_tolerante,recall_tolerante,precisao_tolerante,f1_tolerante,clausulas_criticas_cobertas,falsos_positivos_controles,achados_limitrofes,achados_neutros,fora_escopo_cobertas,taxa_sem_suporte_achados,taxa_sem_suporte_total,score_transparencia
+keyword_baseline,6,4,2,2,0.75,0.6,0.6667,6,6,4,2,0.75,0.6,0.6667,"['10.1', '10.3', '3.2', '3.3', '5.1', '5.3']",[],"['10.4', '10.4']",['9.1'],[],0.0,0.0,0
+llm_prompt_v1,8,0,0,0,1.0,1.0,1.0,8,8,0,0,1.0,1.0,1.0,"['10.1', '10.2', '10.3', '3.2', '3.3', '5.1', '5.2', '5.3']",[],[],[],"['4.2', '6.1']",0.0,0.0,5
+llm_prompt_v2,8,1,0,0,1.0,0.8889,0.9412,8,8,1,0,1.0,0.8889,0.9412,"['10.1', '10.2', '10.3', '3.2', '3.3', '5.1', '5.2', '5.3']",[],['10.4'],[],"['4.2', '6.1']",0.0,0.0,5
+llm_prompt_v3,8,1,0,0,1.0,0.8889,0.9412,8,8,1,0,1.0,0.8889,0.9412,"['10.1', '10.2', '10.3', '3.2', '3.3', '5.1', '5.2', '5.3']",[],['10.4'],[],"['4.1', '4.2', '6.1']",0.0,0.0,5
+llm_prompt_v3_raciocinio_baixo,8,0,0,0,1.0,1.0,1.0,8,8,0,0,1.0,1.0,1.0,"['10.1', '10.2', '10.3', '3.2', '3.3', '5.1', '5.2', '5.3']",[],[],[],"['4.1', '4.2', '6.1']",0.0,0.0,5
