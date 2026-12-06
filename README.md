@@ -164,7 +164,7 @@ python -m eval.run_eval --modo keyword
 python -m eval.run_eval --modo simulado
 ```
 
-Parametros ajustaveis (conforme Secao 10 do plano e Relatorio de 05/12/2026):
+Parametros ajustaveis:
 - `--conjunto`: `padrao` (10 documentos), `zunzum` (Apendices A/B) ou `todos` (padrao).
 - `--limiar 0.5`: limiar inicial de sobreposicao de tokens (F1/Dice) para o criterio de acerto entre achado e anotacao (reportado nos modos **estrito** como principal e **tolerante** como complementar).
 - `--repeticoes-consistencia 3`: numero `N` de execucoes repetidas sem cache.
