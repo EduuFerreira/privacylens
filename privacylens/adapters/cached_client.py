@@ -41,10 +41,11 @@ class CachedClient:
         inicio = time.perf_counter()
         caminho = self._caminho_cache(prompt, schema)
 
-        if caminho.exists():
-            conteudo = json.loads(caminho.read_text(encoding="utf-8"))
+        conteudo = self._ler_cache(caminho)
+        if conteudo is not None:
             latencia_ms = (time.perf_counter() - inicio) * 1000.0
-            execucao_salva = dict(conteudo.get("execucao", {}))
+            execucao_bruta = conteudo.get("execucao")
+            execucao_salva = dict(execucao_bruta) if isinstance(execucao_bruta, dict) else {}
             execucao_salva.update(
                 {
                     "modelo": execucao_salva.get("modelo", self.modelo),
@@ -66,23 +67,31 @@ class CachedClient:
         execucao = dict(getattr(self._inner, "ultima_execucao", {}) or {})
 
         if self._resposta_valida_para_cache(resultado, schema):
-            try:
-                self.cache_dir.mkdir(parents=True, exist_ok=True)
-                payload = {
-                    "modelo": self.modelo,
-                    "versao_prompt": self.versao_prompt,
-                    "resultado": resultado,
-                    "execucao": execucao,
-                }
-                caminho.write_text(
-                    json.dumps(payload, ensure_ascii=False, indent=2),
-                    encoding="utf-8",
-                )
-            except OSError:
-                pass
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "modelo": self.modelo,
+                "versao_prompt": self.versao_prompt,
+                "resultado": resultado,
+                "execucao": execucao,
+            }
+            caminho.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
 
         self.ultima_execucao = execucao
         return resultado
+
+    @staticmethod
+    def _ler_cache(caminho: Path) -> dict[str, Any] | None:
+        """Le uma entrada de cache; arquivo ausente, corrompido ou incompleto conta como falha de cache."""
+        try:
+            conteudo = json.loads(caminho.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if not isinstance(conteudo, dict) or not isinstance(conteudo.get("resultado"), dict):
+            return None
+        return conteudo
 
     def _caminho_cache(self, prompt: str, schema: type) -> Path:
         chave_bruta = json.dumps(

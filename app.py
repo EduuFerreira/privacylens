@@ -56,7 +56,7 @@ def criar_prompt_builder(
 ) -> PromptBuilder:
     """Constroi PromptBuilder para a versao de prompt configurada."""
     cfg_prompt = config.get("prompt", {})
-    versao = versao_prompt or str(cfg_prompt.get("versao_ativa", "v2"))
+    versao = versao_prompt or str(cfg_prompt.get("versao_ativa", "v3"))
     arquivos = cfg_prompt.get("arquivos", {})
     caminho_rel = arquivos.get(versao, f"config/prompt_{versao}.txt")
     caminho = Path(caminho_rel)
@@ -116,6 +116,7 @@ def criar_cliente_llm(
             for k, v in {
                 "nivel_raciocinio": nivel_eff,
                 "thinking_budget": budget_eff,
+                "temperatura": cfg_llm.get("temperatura"),
             }.items()
             if v is not None
         }

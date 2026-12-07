@@ -128,9 +128,6 @@ class LoggingClient:
             registro["sucesso"],
         )
         if self.log_path is not None:
-            try:
-                self.log_path.parent.mkdir(parents=True, exist_ok=True)
-                with self.log_path.open("a", encoding="utf-8") as arq:
-                    arq.write(json.dumps(registro, ensure_ascii=False) + "\n")
-            except OSError as exc:
-                self._logger.warning("Nao foi possivel gravar log em %s: %s", self.log_path, exc)
+            self.log_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.log_path.open("a", encoding="utf-8") as arq:
+                arq.write(json.dumps(registro, ensure_ascii=False) + "\n")

@@ -16,6 +16,13 @@ TEMPLATE_PADRAO = (
 )
 
 
+def neutralizar_marcadores(texto: str) -> str:
+    """Impede que o proprio documento feche ou reabra a area delimitada de dados no prompt."""
+    return texto.replace(MARCADOR_INICIO, "<<DOCUMENTO_INICIO>>").replace(
+        MARCADOR_FIM, "<<DOCUMENTO_FIM>>"
+    )
+
+
 class PromptBuilder:
     """Monta prompts completos combinando versao, categorias e texto do documento."""
 
@@ -41,5 +48,5 @@ class PromptBuilder:
         """Constroi o prompt final substituindo categorias e texto do documento."""
         categorias_texto = self.formatar_categorias()
         prompt = self.template.replace("{categorias_texto}", categorias_texto)
-        prompt = prompt.replace("{documento_texto}", texto_documento)
+        prompt = prompt.replace("{documento_texto}", neutralizar_marcadores(texto_documento))
         return prompt

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from collections.abc import Callable
 from typing import Any
 
@@ -37,14 +36,6 @@ def _inicializar_estado() -> None:
         st.session_state["sugerir_aba_texto"] = False
 
 
-def _sincronizar_secrets_streamlit() -> None:
-    """Carrega st.secrets no ambiente (usado no Streamlit Community Cloud)."""
-    if hasattr(st.secrets, "load_if_toml_exists") and st.secrets.load_if_toml_exists():
-        for chave in ("GEMINI_API_KEY", "GEMINI_MODEL"):
-            if chave in st.secrets and not os.getenv(chave):
-                os.environ[chave] = str(st.secrets[chave])
-
-
 def executar_app(
     servico_factory: Callable[[dict[str, Any]], AnalisadorService],
     config: dict[str, Any],
@@ -52,7 +43,6 @@ def executar_app(
     """Inicia a interface Streamlit conectada ao servico de aplicacao."""
     configurar_pagina()
     _inicializar_estado()
-    _sincronizar_secrets_streamlit()
     renderizar_cabecalho_e_avisos()
 
     chave_cache = (
@@ -60,8 +50,7 @@ def executar_app(
         f"{config.get('llm', {}).get('nivel_raciocinio', '')}:"
         f"{config.get('llm', {}).get('thinking_budget', '')}:"
         f"{config.get('prompt', {}).get('versao_ativa', '')}:"
-        f"{config.get('cache', {}).get('habilitado', True)}:"
-        f"{bool(os.getenv('GEMINI_API_KEY'))}"
+        f"{config.get('cache', {}).get('habilitado', True)}"
     )
     servico = _obter_servico_em_cache(servico_factory, chave_cache, config)
     max_caracteres = int(config.get("documento", {}).get("max_caracteres", 40_000))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from collections.abc import Callable
 from typing import Any
@@ -14,6 +15,13 @@ from privacylens.domain.models import (
     ConfiguracaoLLMError,
     LimiteUsoGeminiError,
     RespostaMalformadaError,
+)
+
+
+# 429/503 so contam como palavra inteira ("column 1429" nao deve casar com 429).
+_PADRAO_ERRO_TRANSITORIO = re.compile(
+    r"\b(?:429|503)\b|RESOURCE_EXHAUSTED|RATE[ _]LIMIT|TOO MANY REQUESTS|UNAVAILABLE",
+    re.IGNORECASE,
 )
 
 
@@ -186,13 +194,16 @@ class GeminiClient:
 
     @staticmethod
     def _eh_erro_limite_ou_transitorio(exc: Exception) -> bool:
+        # Erro gerado por nossa propria validacao da resposta (ex.: JSON truncado) nao e erro de
+        # cota: sua mensagem pode conter numeros como "column 429" e nao deve acionar o backoff.
+        if isinstance(exc, RespostaMalformadaError):
+            return False
+
         codigo = getattr(exc, "code", None) or getattr(exc, "status_code", None)
         if codigo in (429, 503):
             return True
 
-        texto = str(exc).upper()
-        indicadores = ("429", "RESOURCE_EXHAUSTED", "RATE LIMIT", "TOO MANY REQUESTS", "UNAVAILABLE")
-        return any(ind in texto for ind in indicadores)
+        return _PADRAO_ERRO_TRANSITORIO.search(str(exc)) is not None
 
     @staticmethod
     def _extrair_dicionario(response: Any) -> dict:

@@ -151,7 +151,7 @@ pytest -m live
 O script `eval/run_eval.py` utiliza o mesmo `AnalisadorService` da aplicacao e gera tabelas CSV e graficos PNG em `eval/resultados/`.
 
 ```powershell
-# Avaliacao completa com a API real do Gemini (compara keyword, prompt v1, v2 e v3 + consistencia + robustez)
+# Avaliacao principal com a API real do Gemini sobre os 10 documentos (compara keyword, prompt v1, v2 e v3 + consistencia + robustez)
 python -m eval.run_eval --modo live
 
 # Avaliacao focada no documento Zunzum (com opcoes de consistencia e raciocinio reduzido)
@@ -165,7 +165,7 @@ python -m eval.run_eval --modo simulado
 ```
 
 Parametros ajustaveis:
-- `--conjunto`: `padrao` (10 documentos), `zunzum` (Apendices A/B) ou `todos` (padrao).
+- `--conjunto`: `padrao` (10 documentos; padrao e base dos resultados principais), `zunzum` (Apendices A/B; documento de desenvolvimento) ou `todos` (mistura os dois e nao deve ser usado nos resultados principais).
 - `--limiar 0.5`: limiar inicial de sobreposicao de tokens (F1/Dice) para o criterio de acerto entre achado e anotacao (reportado nos modos **estrito** como principal e **tolerante** como complementar).
 - `--repeticoes-consistencia 3`: numero `N` de execucoes repetidas sem cache.
 - `--doc-consistencia doc_01.txt`: documento usado no teste de consistencia (`zunzum.txt` quando `--conjunto zunzum`).
@@ -196,4 +196,15 @@ Consulte `eval/likert_formulario.md` para o roteiro de aplicacao (escala de 1 a 
 
 - Sem divisao em partes (*chunking*) nem RAG nesta versao: textos acima do limite configurado (`40.000` caracteres) exibem mensagem clara ao usuario.
 - Paginas protegidas por bloqueios anti-bot ou renderizadas exclusivamente via JavaScript caem no fluxo alternativo de texto colado.
-- **Termos da API do Gemini (Servicos Nao Pagos / cota gratuita):** conforme os *Gemini API Additional Terms of Service* (`https://ai.google.dev/gemini-api/terms`, consultados na revisao vigente com referencia historica no plano de 25/09/2025 e regras atuais de Servicos Nao Pagos no Google AI Studio), dados enviados na cota gratuita podem ser usados pelo Google para melhorar produtos e lidos por revisores humanos, nao devendo incluir informacoes pessoais, confidenciais ou sensiveis; alem disso, usuarios no EEE, Suica e Reino Unido exigem nivel pago caso o servico seja disponibilizado externamente. Por isso, este prototipo destina-se a execucao local com documentos publicos ou simulados.
+- **Termos da API do Gemini (Servicos Nao Pagos / cota gratuita):** a versao dos *Gemini API Additional Terms of Service* consultada na elaboracao do plano e de 25/09/2025 (`https://ai.google.dev/gemini-api/terms`); **antes da entrega, reler a versao vigente e registrar aqui a data da consulta**. Segundo essa versao, dados enviados na cota gratuita podem ser usados pelo Google para melhorar produtos e lidos por revisores humanos, nao devendo incluir informacoes pessoais, confidenciais ou sensiveis; alem disso, usuarios no EEE, Suica e Reino Unido exigem nivel pago caso o servico seja disponibilizado externamente. Por isso, este prototipo destina-se a execucao local com documentos publicos ou simulados.
+
+### Limitacoes da avaliacao (leia antes de citar os resultados)
+
+[#limitacoes-da-avaliacao-leia-antes-de-citar-os-resultados](#limitacoes-da-avaliacao-leia-antes-de-citar-os-resultados)
+
+- **Documento de desenvolvimento x conjunto de avaliacao:** o Zunzum foi usado para ajustar os prompts e as descricoes das categorias (o prompt v3 e `config/categorias.yaml` citam situacoes que aparecem nele). Por isso o resultado no Zunzum **nao** mede desempenho em documentos novos. Os resultados principais devem vir dos 10 documentos (`--conjunto padrao`), e o Zunzum deve ser apresentado a parte.
+- **Comparacao entre versoes de prompt:** as tres versoes recebem as mesmas descricoes de categoria de `config/categorias.yaml`, hoje ja ampliadas. A diferenca entre v1, v2 e v3 e, portanto, menor que a diferenca entre os prompts em si. Para comparar apenas os prompts, congele as descricoes (ou registre a limitacao). Com uma unica execucao por versao, diferencas de um achado (como o limitrofe 10.4) estao dentro da variacao entre execucoes.
+- **Conjunto sintetico:** os 10 documentos sao simulados, curtos (cerca de 1 KB) e escritos sem acentos, com secoes tituladas pelo tema da categoria. Testam o fluxo, mas nao a dificuldade de politicas reais. Recomenda-se acrescentar 2 a 3 politicas publicas reais, anotadas pelo grupo.
+- **Anotacoes:** o protocolo de dupla anotacao descrito em `eval/dataset/README.md` e um procedimento a ser cumprido pelos integrantes. Registre no relatorio quem anotou, se houve conciliacao e quais divergencias surgiram; se as anotacoes foram geradas por ferramenta e apenas revisadas, declare isso.
+- **Score de Transparencia:** no Zunzum o score fica em 5/100 para todas as configuracoes (tetos atingidos), entao nao discrimina entre elas. E uma limitacao conhecida da formula vigente, mantida por decisao do grupo.
+- **Escopo tecnico:** o servico mantem o ultimo registro de execucao em memoria (`ultima_execucao`), adequado ao uso local por uma pessoa; execucoes simultaneas na mesma instancia podem misturar metadados. A busca por URL aceita qualquer endereco http/https (inclusive de rede local), por isso o app nao deve ser exposto a terceiros sem restricoes adicionais.

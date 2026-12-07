@@ -228,11 +228,13 @@ def _executar_conjunto(
                 "tp": res_est.tp_anotacoes,
                 "fp": res_est.fp,
                 "fn": res_est.fn,
-                "recall": ambos["recall_estrito"],
-                "recall_tolerante": ambos["recall_tolerante"],
-                "precisao": ambos["precisao_estrito"],
-                "f1": ambos["f1_estrito"],
-                "f1_tolerante": ambos["f1_tolerante"],
+                # Sem anotacoes o recall e indefinido; sem achados a precisao e indefinida
+                # (vazio no CSV em vez de 0.0, que seria lido como falha do sistema).
+                "recall": ambos["recall_estrito"] if refs else None,
+                "recall_tolerante": ambos["recall_tolerante"] if refs else None,
+                "precisao": ambos["precisao_estrito"] if relatorio.achados else None,
+                "f1": ambos["f1_estrito"] if (refs and relatorio.achados) else None,
+                "f1_tolerante": ambos["f1_tolerante"] if (refs and relatorio.achados) else None,
                 "taxa_sem_suporte": calcular_taxa_sem_suporte(
                     relatorio.achados, relatorio.praticas_fora_escopo
                 ),
@@ -513,8 +515,11 @@ def construir_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--conjunto",
         choices=["padrao", "zunzum", "todos"],
-        default="todos",
-        help="Conjunto de documentos avaliado: 10 docs ('padrao'), apenas 'zunzum' ou 'todos'.",
+        default="padrao",
+        help=(
+            "Conjunto avaliado: 10 docs ('padrao', usado nos resultados principais), apenas "
+            "'zunzum' (documento de desenvolvimento, usado para ajustar prompts) ou 'todos'."
+        ),
     )
     parser.add_argument(
         "--comparar-raciocinio",

@@ -113,3 +113,38 @@ def test_gemini_client_exige_api_key_e_detecta_json_invalido(monkeypatch: pytest
     client_invalido = GeminiClient(api_key="fake-key", sdk_client=sdk_invalido)
     with pytest.raises(RespostaMalformadaError):
         client_invalido.gerar_json("prompt", RespostaAnaliseLLM)
+
+
+def test_gemini_client_json_truncado_com_numero_429_nao_vira_erro_de_cota() -> None:
+    """A mensagem do JSONDecodeError traz 'column 429'; isso nao e rate limit e nao deve gerar backoff."""
+    esperas: list[float] = []
+    texto_invalido = '{"resumo": "' + "x" * 414 + '" "y"}'
+    modelos_api = _FakeModelsAPI(
+        [SimpleNamespace(parsed=None, text=texto_invalido, usage_metadata=None)]
+    )
+    sdk = SimpleNamespace(models=modelos_api)
+    client = GeminiClient(
+        api_key="fake-key",
+        max_tentativas_rate_limit=4,
+        sdk_client=sdk,
+        sleep_fn=esperas.append,
+    )
+
+    with pytest.raises(RespostaMalformadaError) as info:
+        client.gerar_json("prompt", RespostaAnaliseLLM)
+
+    assert "429" in str(info.value)  # a mensagem realmente contem o numero
+    assert esperas == []  # sem espera/backoff
+    assert modelos_api.chamadas == 1  # sem nova tentativa
+
+
+def test_gemini_client_classifica_erros_transitorios_por_codigo_ou_texto() -> None:
+    eh_transitorio = GeminiClient._eh_erro_limite_ou_transitorio
+
+    assert eh_transitorio(_RateLimitError(429))
+    assert eh_transitorio(_RateLimitError(503, "Service Unavailable"))
+    assert eh_transitorio(RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded"))
+    assert eh_transitorio(RuntimeError("Too many requests"))
+    assert not eh_transitorio(RuntimeError("falha na linha 1429 do arquivo"))
+    assert not eh_transitorio(RuntimeError("API key not valid"))
+    assert not eh_transitorio(RespostaMalformadaError("JSON invalido: column 429"))
