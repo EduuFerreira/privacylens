@@ -66,17 +66,20 @@ class CachedClient:
         execucao = dict(getattr(self._inner, "ultima_execucao", {}) or {})
 
         if self._resposta_valida_para_cache(resultado, schema):
-            self.cache_dir.mkdir(parents=True, exist_ok=True)
-            payload = {
-                "modelo": self.modelo,
-                "versao_prompt": self.versao_prompt,
-                "resultado": resultado,
-                "execucao": execucao,
-            }
-            caminho.write_text(
-                json.dumps(payload, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+            try:
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                payload = {
+                    "modelo": self.modelo,
+                    "versao_prompt": self.versao_prompt,
+                    "resultado": resultado,
+                    "execucao": execucao,
+                }
+                caminho.write_text(
+                    json.dumps(payload, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
+            except OSError:
+                pass
 
         self.ultima_execucao = execucao
         return resultado
